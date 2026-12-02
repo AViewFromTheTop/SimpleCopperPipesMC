@@ -32,7 +32,6 @@ public final class SCPSoundEvents {
 		REGISTER.register();
 	}
 
-
 	public static void init() {}
 
 	private SCPSoundEvents() {}

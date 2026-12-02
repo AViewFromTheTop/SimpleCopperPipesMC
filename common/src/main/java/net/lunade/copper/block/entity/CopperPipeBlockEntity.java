@@ -275,6 +275,7 @@ public class CopperPipeBlockEntity extends AbstractSimpleCopperBlockEntity imple
 		final ItemStack stack = this.getItem(slot);
 		if (stack.isEmpty()) return false;
 
+		final int count = stack.getCount();
 		ItemStack shotItem;
 		int shotPower = 4;
 		if (this.dispenseType == DispenseType.DROPPER) { //If Dropper
@@ -302,6 +303,8 @@ public class CopperPipeBlockEntity extends AbstractSimpleCopperBlockEntity imple
 			level.levelEvent(LevelEvent.PARTICLES_SHOOT_WHITE_SMOKE, pos, facing.get3DDataValue());
 		}
 		this.setItem(slot, shotItem);
+		// Without this the chunk is not saved and the dispensed items are back after a reload
+		if (shotItem.getCount() != count) this.setChanged();
 		return true;
 	}
 
